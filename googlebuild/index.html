@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nokia 3310 Snake II - Vintage Retro Game</title>
+    <!-- Google Fonts for Retro LCD look and layout styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Orbitron:wght@600&family=VT323&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Settings -->
+        <div class="settings-panel">
+            <h1 class="settings-title">Nokia 3310 Snake</h1>
+            <p class="settings-subtitle">Classic Snake II Experience</p>
+            
+            <div class="setting-group">
+                <label>Backlight Theme</label>
+                <div class="theme-buttons">
+                    <button class="theme-btn active" data-theme="green-lcd" style="background-color: #9bbc0f; color: #0f380f;">LCD Green</button>
+                    <button class="theme-btn" data-theme="blue-backlight" style="background-color: #2de2e6; color: #040926;">Cyan Glow</button>
+                    <button class="theme-btn" data-theme="amber-backlight" style="background-color: #f7a01c; color: #2e1000;">Amber</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>Phone Cover Color</label>
+                <div class="color-picker">
+                    <button class="color-btn active" data-color="nokia-blue" style="background-color: #1a3c6c;"></button>
+                    <button class="color-btn" data-color="charcoal" style="background-color: #2b2b2b;"></button>
+                    <button class="color-btn" data-color="retro-red" style="background-color: #8b1010;"></button>
+                    <button class="color-btn" data-color="yellow" style="background-color: #db9d18;"></button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>Game Settings</label>
+                <div class="setting-toggle">
+                    <span>Sound Effects</span>
+                    <label class="switch">
+                        <input type="checkbox" id="sound-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-toggle">
+                    <span>Solid Walls</span>
+                    <label class="switch">
+                        <input type="checkbox" id="walls-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>Controls</h3>
+                <ul>
+                    <li><strong>Arrows / WASD</strong>: Move Snake</li>
+                    <li><strong>Space / Enter</strong>: Pause / Select</li>
+                    <li><strong>Keypad (2, 4, 6, 8)</strong>: Move Snake</li>
+                    <li><strong>Keypad (5)</strong>: Action / Pause</li>
+                </ul>
+                <p class="nokia-trivia">Released in 2000, the Nokia 3310 is one of the most successful phones in history. Snake II added mazes, wrap-around walls, and bonus bugs!</p>
+            </div>
+        </div>
+
+        <!-- Phone Section -->
+        <div class="phone-wrapper">
+            <div class="nokia-3310 nokia-blue">
+                <!-- Ear Speaker & Logo -->
+                <div class="ear-speaker"></div>
+                <div class="brand-bezel">
+                    <span class="nokia-brand">NOKIA</span>
+                </div>
+
+                <!-- LCD Display Screen Outer Bezel -->
+                <div class="screen-bezel">
+                    <div class="screen-glass">
+                        <!-- Actual LCD Screen -->
+                        <div class="lcd-screen green-lcd" id="lcd-display">
+                            <div class="pixel-overlay"></div>
+                            
+                            <!-- Boot Animation Screen -->
+                            <div class="screen-content active" id="screen-boot">
+                                <div class="boot-logo">
+                                    <div class="connecting-hands">
+                                        <div class="hand-left">👋</div>
+                                        <div class="hand-right">👋</div>
+                                    </div>
+                                    <span class="boot-text">ANTIGRAVITY</span>
+                                </div>
+                            </div>
+
+                            <!-- Menu Screen -->
+                            <div class="screen-content" id="screen-menu">
+                                <div class="lcd-header">
+                                    <div class="signal-bars">
+                                        <div class="bar bar1"></div>
+                                        <div class="bar bar2"></div>
+                                        <div class="bar bar3"></div>
+                                        <div class="bar bar4"></div>
+                                    </div>
+                                    <span class="lcd-header-title">Snake II</span>
+                                    <div class="battery-bars">
+                                        <div class="bat bat1"></div>
+                                        <div class="bat bat2"></div>
+                                        <div class="bat bat3"></div>
+                                        <span class="bat-cap"></span>
+                                    </div>
+                                </div>
+                                <div class="menu-list">
+                                    <div class="menu-item active" data-action="start">1. Play Game</div>
+                                    <div class="menu-item" data-action="difficulty">2. Difficulty</div>
+                                    <div class="menu-item" data-action="highscores">3. High Scores</div>
+                                    <div class="menu-item" data-action="help">4. Instructions</div>
+                                </div>
+                                <div class="menu-footer">
+                                    <span>Select</span>
+                                </div>
+                            </div>
+
+                            <!-- Difficulty Screen -->
+                            <div class="screen-content" id="screen-difficulty">
+                                <div class="lcd-header">
+                                    <span class="lcd-header-title">Difficulty</span>
+                                </div>
+                                <div class="menu-list">
+                                    <div class="menu-item" data-level="1">Level 1 (Slow)</div>
+                                    <div class="menu-item active" data-level="2">Level 2 (Normal)</div>
+                                    <div class="menu-item" data-level="3">Level 3 (Fast)</div>
+                                </div>
+                                <div class="menu-footer">
+                                    <span>Back</span>
+                                    <span>Set</span>
+                                </div>
+                            </div>
+
+                            <!-- High Scores Screen -->
+                            <div class="screen-content" id="screen-highscores">
+                                <div class="lcd-header">
+                                    <span class="lcd-header-title">High Score</span>
+                                </div>
+                                <div class="scores-content">
+                                    <div class="highscore-badge">🏆</div>
+                                    <div class="highscore-label">BEST RECORD</div>
+                                    <div class="highscore-value" id="highscore-display-val">0000</div>
+                                </div>
+                                <div class="menu-footer">
+                                    <span>Back</span>
+                                    <span id="reset-highscore-btn">Reset</span>
+                                </div>
+                            </div>
+
+                            <!-- Help Screen -->
+                            <div class="screen-content" id="screen-help">
+                                <div class="lcd-header">
+                                    <span class="lcd-header-title">Help</span>
+                                </div>
+                                <div class="help-scroll-container">
+                                    <p>Use keys 2, 4, 6, 8 or Arrows to guide the snake. Eat foods to score points. Avoid hitting yourself or the solid walls!</p>
+                                </div>
+                                <div class="menu-footer">
+                                    <span>Back</span>
+                                </div>
+                            </div>
+
+                            <!-- Game Screen -->
+                            <div class="screen-content" id="screen-game">
+                                <div class="game-hud">
+                                    <span class="hud-score">Score:<span id="current-score">0000</span></span>
+                                    <span class="hud-wall-icon" id="hud-wall-indicator">🧱</span>
+                                    <span class="hud-level">Lvl:<span id="current-level">2</span></span>
+                                </div>
+                                <div class="canvas-container">
+                                    <canvas id="game-canvas" width="200" height="130"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Game Over Screen -->
+                            <div class="screen-content" id="screen-gameover">
+                                <div class="gameover-title">GAME OVER</div>
+                                <div class="gameover-stats">
+                                    <div>Score: <span id="gameover-score">0</span></div>
+                                    <div id="new-high-score-msg" class="blink-text hidden">NEW HIGH SCORE!</div>
+                                </div>
+                                <div class="menu-footer">
+                                    <span>Menu</span>
+                                    <span>Retry</span>
+                                </div>
+                            </div>
+
+                            <!-- Pause Screen Overlay -->
+                            <div class="screen-overlay hidden" id="game-pause-overlay">
+                                <div class="pause-box">
+                                    <span class="pause-title">PAUSED</span>
+                                    <span class="pause-sub">Press 5 to Resume</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nokia Buttons Matrix -->
+                <div class="keypad">
+                    <!-- Navigation / Soft keys -->
+                    <div class="nav-keys-row">
+                        <button class="key soft-key soft-left" id="key-soft-left" aria-label="Left soft button">
+                            <div class="key-bar"></div>
+                        </button>
+                        <button class="key scroll-key scroll-up-down" id="key-scroll" aria-label="Up and Down scroll button">
+                            <span class="arrow-up">▲</span>
+                            <span class="arrow-down">▼</span>
+                        </button>
+                        <button class="key soft-key soft-right" id="key-soft-right" aria-label="Right soft button">
+                            <div class="key-bar"></div>
+                            <span class="c-symbol">C</span>
+                        </button>
+                    </div>
+
+                    <!-- Number keys layout -->
+                    <div class="number-keys-grid">
+                        <button class="key num-key" id="key-1" data-val="1">
+                            <span class="key-main">1</span>
+                            <span class="key-sub">o_o</span>
+                        </button>
+                        <button class="key num-key" id="key-2" data-val="2">
+                            <span class="key-main">2 <span class="arrow-indicator">▲</span></span>
+                            <span class="key-sub">abc</span>
+                        </button>
+                        <button class="key num-key" id="key-3" data-val="3">
+                            <span class="key-main">3</span>
+                            <span class="key-sub">def</span>
+                        </button>
+
+                        <button class="key num-key" id="key-4" data-val="4">
+                            <span class="key-main">4 <span class="arrow-indicator">◀</span></span>
+                            <span class="key-sub">ghi</span>
+                        </button>
+                        <button class="key num-key" id="key-5" data-val="5">
+                            <span class="key-main">5 <span class="action-indicator">■</span></span>
+                            <span class="key-sub">jkl</span>
+                        </button>
+                        <button class="key num-key" id="key-6" data-val="6">
+                            <span class="key-main">6 <span class="arrow-indicator">▶</span></span>
+                            <span class="key-sub">mno</span>
+                        </button>
+
+                        <button class="key num-key" id="key-7" data-val="7">
+                            <span class="key-main">7</span>
+                            <span class="key-sub">pqrs</span>
+                        </button>
+                        <button class="key num-key" id="key-8" data-val="8">
+                            <span class="key-main">8 <span class="arrow-indicator">▼</span></span>
+                            <span class="key-sub">tuv</span>
+                        </button>
+                        <button class="key num-key" id="key-9" data-val="9">
+                            <span class="key-main">9</span>
+                            <span class="key-sub">wxyz</span>
+                        </button>
+
+                        <button class="key num-key" id="key-star" data-val="*">
+                            <span class="key-main">*</span>
+                            <span class="key-sub">+</span>
+                        </button>
+                        <button class="key num-key" id="key-0" data-val="0">
+                            <span class="key-main">0</span>
+                            <span class="key-sub">_</span>
+                        </button>
+                        <button class="key num-key" id="key-hash" data-val="#">
+                            <span class="key-main">#</span>
+                            <span class="key-sub">⇧</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

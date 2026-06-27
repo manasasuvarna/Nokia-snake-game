@@ -1,0 +1,837 @@
+/* Reset & Variables */
+:root {
+    --bg-primary: #0a0b10;
+    --bg-card: #141622;
+    --text-color: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent: #2de2e6;
+    --border-radius: 12px;
+
+    /* Theme-specific LCD variables (Default green-lcd) */
+    --lcd-bg: #8bad0f;
+    --lcd-pixel: #0f380f;
+    --lcd-glow: rgba(139, 173, 15, 0.35);
+    --lcd-subtle: #306230;
+    
+    /* Nokia Case Theme Variables */
+    --phone-case-primary: #1d3e6e;
+    --phone-case-secondary: #0f2445;
+    --phone-case-highlight: #466ca2;
+    --key-color: #d1d5db;
+    --key-active: #a1a5ab;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top right, #1a1b2d 0%, #050608 100%);
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* App Layout */
+.app-container {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    max-width: 1000px;
+    width: 100%;
+}
+
+@media (max-width: 800px) {
+    .app-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* Sidebar Settings Panel */
+.settings-panel {
+    background: rgba(20, 22, 34, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 30px;
+    border-radius: 20px;
+    width: 360px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.settings-title {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff, #888ec2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+.settings-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: -15px;
+    margin-bottom: 5px;
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setting-group label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.theme-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.theme-btn {
+    flex: 1;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.theme-btn.active {
+    border-color: #fff;
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.theme-btn:hover {
+    transform: translateY(-2px);
+}
+
+.color-picker {
+    display: flex;
+    gap: 15px;
+}
+
+.color-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.color-btn.active {
+    border-color: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    transform: scale(1.1);
+}
+
+.setting-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.setting-toggle span {
+    font-size: 14px;
+}
+
+/* Switch Styles */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #374151;
+    transition: .3s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--accent);
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+.instructions {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.instructions h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.instructions ul {
+    list-style: none;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.instructions strong {
+    color: #fff;
+}
+
+.nokia-trivia {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #6b7280;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 10px;
+    font-style: italic;
+}
+
+/* Nokia 3310 Phone Wrapper */
+.phone-wrapper {
+    perspective: 1200px;
+}
+
+.nokia-3310 {
+    width: 350px;
+    height: 680px;
+    border-radius: 50px 50px 90px 90px;
+    padding: 25px;
+    position: relative;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.8),
+        inset 0 4px 6px rgba(255, 255, 255, 0.25),
+        inset 0 -10px 20px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Cover Color Schemes */
+.nokia-blue {
+    background: linear-gradient(135deg, #1f4278 0%, #0d2243 100%);
+    border: 4px solid #142e56;
+}
+
+.charcoal {
+    background: linear-gradient(135deg, #3a3b3e 0%, #171718 100%);
+    border: 4px solid #232426;
+    --key-color: #bcbcbc;
+}
+
+.retro-red {
+    background: linear-gradient(135deg, #9b1c1c 0%, #4c0d0d 100%);
+    border: 4px solid #771212;
+}
+
+.yellow {
+    background: linear-gradient(135deg, #ebb127 0%, #7c5c0c 100%);
+    border: 4px solid #c79215;
+    --key-color: #f1ebd8;
+}
+
+/* Top details */
+.ear-speaker {
+    width: 60px;
+    height: 8px;
+    background: #09090b;
+    border-radius: 4px;
+    margin-top: 10px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand-bezel {
+    margin-top: 15px;
+    width: 100%;
+    text-align: center;
+}
+
+.nokia-brand {
+    font-family: 'Courier Prime', monospace;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #b0c2de;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Outer LCD Bezel */
+.screen-bezel {
+    width: 290px;
+    height: 230px;
+    background: #252830;
+    border-radius: 20px 20px 10px 10px;
+    margin-top: 12px;
+    padding: 12px;
+    border: 3px solid #1a1c22;
+    box-shadow: 
+        inset 0 4px 10px rgba(0, 0, 0, 0.9),
+        0 4px 8px rgba(0,0,0,0.4);
+    position: relative;
+}
+
+.screen-glass {
+    width: 100%;
+    height: 100%;
+    background: #111;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.9);
+}
+
+/* Actual LCD Screen */
+.lcd-screen {
+    width: 100%;
+    height: 100%;
+    background-color: var(--lcd-bg);
+    color: var(--lcd-pixel);
+    border-radius: 4px;
+    position: relative;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 0 12px var(--lcd-glow), inset 0 2px 5px rgba(0,0,0,0.3);
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+/* Backlight styles */
+.green-lcd {
+    --lcd-bg: #8bad0f;
+    --lcd-pixel: #0f380f;
+    --lcd-glow: rgba(139, 173, 15, 0.4);
+    --lcd-subtle: #306230;
+}
+
+.blue-backlight {
+    --lcd-bg: #82eefd;
+    --lcd-pixel: #082d37;
+    --lcd-glow: rgba(130, 238, 253, 0.55);
+    --lcd-subtle: #246a78;
+}
+
+.amber-backlight {
+    --lcd-bg: #fca024;
+    --lcd-pixel: #361502;
+    --lcd-glow: rgba(252, 160, 36, 0.5);
+    --lcd-subtle: #793407;
+}
+
+/* CRT Pixel Grid overlay */
+.pixel-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background: 
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.08) 50%), 
+        linear-gradient(90deg, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.08) 50%);
+    background-size: 2px 2px;
+    z-index: 10;
+}
+
+/* LCD General typography & views */
+.screen-content {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    line-height: 1.1;
+    user-select: none;
+}
+
+.screen-content.active {
+    display: flex;
+}
+
+/* Headers */
+.lcd-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--lcd-pixel);
+    padding-bottom: 2px;
+    font-size: 16px;
+    font-weight: bold;
+    height: 18px;
+}
+
+.lcd-header-title {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.signal-bars, .battery-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5px;
+    width: 25px;
+    height: 11px;
+}
+
+.signal-bars .bar {
+    width: 3px;
+    background-color: var(--lcd-pixel);
+}
+.bar1 { height: 3px; }
+.bar2 { height: 6px; }
+.bar3 { height: 8px; }
+.bar4 { height: 11px; }
+
+.battery-bars {
+    position: relative;
+    border: 1.5px solid var(--lcd-pixel);
+    padding: 1px;
+    height: 11px;
+    width: 20px;
+    align-items: stretch;
+}
+
+.battery-bars .bat {
+    flex: 1;
+    background-color: var(--lcd-pixel);
+}
+
+.bat-cap {
+    position: absolute;
+    right: -3px;
+    top: 2px;
+    width: 2px;
+    height: 4px;
+    background-color: var(--lcd-pixel);
+}
+
+/* Boot screen */
+#screen-boot {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.connecting-hands {
+    font-size: 32px;
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.hand-left {
+    animation: greet-left 1.5s forwards ease-in-out;
+}
+
+.hand-right {
+    animation: greet-right 1.5s forwards ease-in-out;
+}
+
+@keyframes greet-left {
+    0% { transform: translateX(-40px) rotate(-15deg); }
+    100% { transform: translateX(0px) rotate(0deg); }
+}
+
+@keyframes greet-right {
+    0% { transform: translateX(40px) scaleX(-1) rotate(-15deg); }
+    100% { transform: translateX(0px) scaleX(-1) rotate(0deg); }
+}
+
+.boot-text {
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* Menu styling */
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 4px 0;
+    gap: 1px;
+    flex: 1;
+}
+
+.menu-item {
+    padding: 1px 6px;
+    cursor: pointer;
+    font-size: 17px;
+    text-align: left;
+}
+
+.menu-item.active {
+    background-color: var(--lcd-pixel);
+    color: var(--lcd-bg);
+}
+
+.menu-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1.5px solid var(--lcd-pixel);
+    padding-top: 2px;
+    font-size: 15px;
+    height: 16px;
+    text-transform: uppercase;
+}
+
+.menu-footer span {
+    font-weight: bold;
+}
+
+/* Difficulty & Highscore lists */
+.scores-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.highscore-badge {
+    font-size: 28px;
+    margin-bottom: 2px;
+}
+
+.highscore-label {
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.highscore-value {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: -2px;
+}
+
+/* Help Scroll */
+.help-scroll-container {
+    padding: 2px 4px;
+    font-size: 14px;
+    line-height: 1.2;
+    overflow-y: auto;
+    flex: 1;
+    max-height: 120px;
+}
+
+/* HUD in Game Screen */
+.game-hud {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: bold;
+    border-bottom: 1.5px solid var(--lcd-pixel);
+    padding-bottom: 2px;
+    height: 16px;
+}
+
+.hud-wall-icon {
+    font-size: 11px;
+}
+
+.canvas-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 4px;
+    background: transparent;
+}
+
+canvas {
+    border: 1.5px solid var(--lcd-pixel);
+    background-color: transparent;
+    display: block;
+}
+
+/* Game Over styling */
+#screen-gameover {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.gameover-title {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.gameover-stats {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.blink-text {
+    animation: blinker 1s linear infinite;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+@keyframes blinker {
+    50% { opacity: 0; }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Game Pause Overlay */
+.screen-overlay {
+    position: absolute;
+    top: 20px;
+    left: 8px;
+    right: 8px;
+    bottom: 20px;
+    background: var(--lcd-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.pause-box {
+    border: 2px solid var(--lcd-pixel);
+    padding: 10px;
+    text-align: center;
+    background: var(--lcd-bg);
+    box-shadow: 4px 4px 0px var(--lcd-pixel);
+}
+
+.pause-title {
+    font-size: 24px;
+    font-weight: bold;
+    display: block;
+}
+
+.pause-sub {
+    font-size: 13px;
+    display: block;
+    margin-top: 4px;
+}
+
+/* Keypad Grid & Button styling */
+.keypad {
+    width: 290px;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Row for soft/nav keys */
+.nav-keys-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 70px;
+    width: 100%;
+}
+
+.key {
+    background: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 100%);
+    border: 1px solid #787d87;
+    border-radius: 12px;
+    box-shadow: 
+        0 4px 0px #4b5563,
+        0 6px 10px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(255,255,255,0.7);
+    color: #111827;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    outline: none;
+    transition: all 0.08s ease;
+}
+
+.key:active, .key.pressed {
+    transform: translateY(3px);
+    box-shadow: 
+        0 1px 0px #4b5563,
+        0 2px 5px rgba(0, 0, 0, 0.3),
+        inset 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.soft-key {
+    width: 80px;
+    height: 40px;
+    border-radius: 20px 20px 8px 8px;
+    position: relative;
+    padding: 0;
+}
+
+.soft-left {
+    transform: rotate(5deg);
+}
+.soft-left:active, .soft-left.pressed {
+    transform: rotate(5deg) translateY(3px);
+}
+
+.soft-right {
+    transform: rotate(-5deg);
+}
+.soft-right:active, .soft-right.pressed {
+    transform: rotate(-5deg) translateY(3px);
+}
+
+.key-bar {
+    width: 45px;
+    height: 5px;
+    background: #4b5563;
+    border-radius: 2px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+    margin-bottom: 2px;
+}
+
+.c-symbol {
+    font-size: 13px;
+    font-weight: 900;
+    color: #ef4444;
+}
+
+.scroll-key {
+    width: 85px;
+    height: 65px;
+    border-radius: 50% 50% 50% 50% / 15% 15% 15% 15%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px 0;
+    box-shadow: 
+        0 5px 0px #374151,
+        0 7px 12px rgba(0, 0, 0, 0.5);
+}
+
+.scroll-key .arrow-up, .scroll-key .arrow-down {
+    font-size: 14px;
+    color: #1f2937;
+    text-shadow: 0 1px 0 white;
+}
+
+/* Number Grid keys */
+.number-keys-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 20px;
+    row-gap: 12px;
+    width: 100%;
+}
+
+.num-key {
+    height: 48px;
+    border-radius: 12px 12px 20px 20px;
+    padding: 4px 0;
+    font-family: inherit;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+}
+
+.key-main {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.arrow-indicator {
+    font-size: 9px;
+    color: #4b5563;
+}
+
+.action-indicator {
+    font-size: 8px;
+    color: #10b981;
+}
+
+.key-sub {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #4b5563;
+    font-weight: 600;
+}
+
+/* Custom Scrollbar for Help */
+.help-scroll-container::-webkit-scrollbar {
+    width: 4px;
+}
+.help-scroll-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.help-scroll-container::-webkit-scrollbar-thumb {
+    background-color: var(--lcd-pixel);
+    border-radius: 2px;
+}

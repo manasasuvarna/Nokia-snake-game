@@ -1,0 +1,14 @@
+{
+  "name": "nokia-snake",
+  "version": "1.0.0",
+  "description": "Retro Nokia 3310 Snake Game with Playwright tests",
+  "main": "app.js",
+  "scripts": {
+    "start": "http-server . -p 8080",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "http-server": "^14.1.1"
+  }
+}
